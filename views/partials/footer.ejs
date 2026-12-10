@@ -7,10 +7,10 @@
       >
         2009 Valve, the Valve logo, Left 4 dead, the left 4 dead logo, steam,
         the steam logo, source, the source logo, and valve source are trademarks
-        and/or registered tradmarks of valve corporation in the united states
-        and other countires. Xbox, Xbox 360, xbox live are trademarks of the
+        and/or registered trademarks of valve corporation in the United States
+        and other countries. Xbox, Xbox 360, xbox live are trademarks of the
         microsoft group of companies and are used under license from Microsoft.
-        All other trademarls are properties of their respective companies.
+        All other trademarks are properties of their respective companies.
       </p>
     </div>
   </div>
@@ -46,6 +46,35 @@
     </div>
   </div>
 </footer>
+<script>
+  new PerformanceObserver((list) => {
+    // Get the last LCP (Largest Contentful Paint) entry from the performance entry list
+    const lcpEntry = list.getEntries().at(-1);
+    if(!lcpEntry) return;
+
+    const navEntry = performance.getEntriesByType('navigation')[0];
+    const resEntries = performance.getEntriesByType('resource');
+    const lcpResEntry = resEntries.filter((entry) => entry.name === lcpEntry.url)[0];
+
+    const docTTFB = navEntry.responseStart;
+
+    const lcpRequestStart = Math.max(docTTFB, lcpResEntry ? lcpResEntry.requestStart : 0);
+    const lcpResponseEnd = Math.max(docTTFB, lcpResEntry ? lcpResEntry.responseEnd : 0);
+
+    const lcpRenderTime = Math.max(lcpResponseEnd, lcpEntry.startTime);
+    console.log('LCP: ', lcpRenderTime, lcpEntry.name);
+    console.log('document_ttfb', docTTFB);
+    console.log('resource_load_delay', lcpRequestStart - docTTFB);
+    console.log('resource_load_time', lcpResponseEnd - lcpRequestStart);
+    console.log('element_render_delay', lcpRenderTime - lcpResponseEnd);
+
+    performance.measure('document_ttfb', { start: 0, end: docTTFB });
+    performance.measure('resource_load_delay', { start: docTTFB - 0.01, end: lcpRequestStart - 0.01 });
+    performance.measure('resource_load_time', { start: lcpRequestStart, end: lcpResponseEnd });
+    performance.measure('element_render_delay', { start: lcpResponseEnd - 0.01, end: lcpRenderTime - 0.01 });
+
+}).observe({ type: 'largest-contentful-paint', buffered: true });
+</script>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 <script
   src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"

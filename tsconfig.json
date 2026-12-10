@@ -12,6 +12,7 @@
     "skipLibCheck": true,
     "resolveJsonModule": true
   },
+  // Include TypeScript and JavaScript files for compilation. Running e.g(npm run build) will compile these files.
   "include": [
     "index.ts",
     "database/**/*",

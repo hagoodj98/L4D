@@ -3,23 +3,146 @@
   <head>
     <title>ZombieSlayers</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bungee&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
-      crossorigin="anonymous"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
-    />
-    <link rel="stylesheet" type="text/css" href="/css/styles.css" />
+       <style>
+      @media (min-width: 321px) {
+        ul li {
+          margin: 10px 0 20px 0;
+          list-style-type: none;
+        }
+         .nav-link {
+          font-size: 19px;
+        }
+        .navbar-toggler-icon {
+          background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+        .navbar-toggler {
+          border: 2px solid white;
+        }
+      }
+      @media (min-width: 992px) {
+        .navbar-expand-lg {
+          flex-wrap: nowrap;
+          justify-content: flex-start;
+        }
+        .navbar-expand-lg .navbar-nav {
+          flex-direction: row;
+        }
+        .navbar-expand-lg .navbar-nav .dropdown-menu {
+          position: absolute;
+        }
+        .navbar-expand-lg .navbar-nav .nav-link {
+          padding-right: var(--bs-navbar-nav-link-padding-x);
+          padding-left: var(--bs-navbar-nav-link-padding-x);
+        }
+        .navbar-expand-lg .navbar-nav-scroll {
+          overflow: visible;
+        }
+        .navbar-expand-lg .navbar-collapse {
+          display: flex !important;
+          flex-basis: auto;
+        }
+        .navbar-expand-lg .navbar-toggler {
+          display: none;
+        }
+        .navbar-expand-lg .offcanvas {
+          position: static;
+          z-index: auto;
+          flex-grow: 1;
+          width: auto !important;
+          height: auto !important;
+          visibility: visible !important;
+          background-color: transparent !important;
+          border: 0 !important;
+          transform: none !important;
+          transition: none;
+        }
+        .navbar-expand-lg .offcanvas .offcanvas-header {
+          display: none;
+        }
+        .navbar-expand-lg .offcanvas .offcanvas-body {
+          display: flex;
+          flex-grow: 0;
+          padding: 0;
+          overflow-y: visible;
+        }
+    }
+.navbar {
+  --bs-navbar-padding-x: 0;
+  --bs-navbar-padding-y: 0.5rem;
+  --bs-navbar-color: rgba(var(--bs-emphasis-color-rgb), 0.65);
+  --bs-navbar-hover-color: rgba(var(--bs-emphasis-color-rgb), 0.8);
+  --bs-navbar-disabled-color: rgba(var(--bs-emphasis-color-rgb), 0.3);
+  --bs-navbar-active-color: rgba(var(--bs-emphasis-color-rgb), 1);
+  --bs-navbar-brand-padding-y: 0.3125rem;
+  --bs-navbar-brand-margin-end: 1rem;
+  --bs-navbar-brand-font-size: 1.25rem;
+  --bs-navbar-brand-color: rgba(var(--bs-emphasis-color-rgb), 1);
+  --bs-navbar-brand-hover-color: rgba(var(--bs-emphasis-color-rgb), 1);
+  --bs-navbar-nav-link-padding-x: 0.5rem;
+  --bs-navbar-toggler-padding-y: 0.25rem;
+  --bs-navbar-toggler-padding-x: 0.75rem;
+  --bs-navbar-toggler-font-size: 1.25rem;
+  --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%2833, 37, 41, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  --bs-navbar-toggler-border-color: rgba(var(--bs-emphasis-color-rgb), 0.15);
+  --bs-navbar-toggler-border-radius: var(--bs-border-radius);
+  --bs-navbar-toggler-focus-width: 0.25rem;
+  --bs-navbar-toggler-transition: box-shadow 0.15s ease-in-out;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--bs-navbar-padding-y) var(--bs-navbar-padding-x);
+}
+.fixed-top {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 1030;
+}
+.container-fluid {
+  --bs-gutter-x: 1.5rem;
+  --bs-gutter-y: 0;
+  width: 100%;
+  padding-right: calc(var(--bs-gutter-x) * 0.5);
+  padding-left: calc(var(--bs-gutter-x) * 0.5);
+  margin-right: auto;
+  margin-left: auto;
+}
+.navbar-brand {
+  padding-top: var(--bs-navbar-brand-padding-y);
+  padding-bottom: var(--bs-navbar-brand-padding-y);
+  margin-right: var(--bs-navbar-brand-margin-end);
+  font-size: var(--bs-navbar-brand-font-size);
+  color: var(--bs-navbar-brand-color);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.img-fluid {
+  max-width: 100%;
+  height: auto;
+}
+
+    </style>
+    <% if (isProduction) { %>
+      <% viteEntry.css.forEach((cssPath) => { %>
+        <!--adding 'rel="preload" as="style"'
+          This downloads the CSS file as a high-priority resource before it is needed. This way it won't be a render blocker.
+          I add the onload attribute to switch the rel to 'stylesheet' once the CSS is loaded and set onload to null to prevent it from being called again.
+          -->
+          <% debugger %>
+        <link rel="preload" as="style" href="/<%= cssPath %>" onload="this.onload=null;this.rel='stylesheet'"/>
+        <!-- Fallback for browsers with JavaScript disabled -->
+        <noscript><link rel="stylesheet" href="/<%= cssPath %>"></noscript>
+      <% }); %>
+      <script type="module" src="/<%= viteEntry.file %>"></script>
+    <% } else { %>
+       <link rel="stylesheet" href="/main.css" />
+    <% } %>
+    <link fetchpriority="high" rel="preload" as="image" href="/images/optimized/what-are-some-of-the-things-would-you-like-to-see-in-a-v0-p6lgj5bqinac1 1.avif">
+
+ 
   </head>
 
   <body
@@ -29,13 +152,20 @@
 
     <nav class="navbar navbar-expand-lg fixed-top site-navbar">
       <div class="container-fluid">
-        <a class="navbar-brand" href="/"
-          ><img
-            src="/images/110623bcd586fd570536803d7413fc13 1.png"
-            width="200px"
-            class="img-fluid"
-            alt=""
-        /></a>
+        <a class="navbar-brand" href="/">
+          <picture>
+            <source
+              type="image/avif"
+              srcset="/images/optimized/110623bcd586fd570536803d7413fc13%201.avif"
+            />
+            <img
+              src="/images/110623bcd586fd570536803d7413fc13 1.png"
+              width="200px"
+              class="img-fluid"
+              alt=""
+            />
+          </picture>
+        </a>
         <button
           class="navbar-toggler"
           type="button"

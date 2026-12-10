@@ -22,5 +22,6 @@
   "editor.guides.highlightActiveBracketPair": true,
   "files.associations": {
     "*.ejs": "html"
-  }
+  },
+  "js/ts.tsdk.path": "node_modules/typescript"
 }
